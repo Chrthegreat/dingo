@@ -39,10 +39,10 @@ def evaluate_rounding_quality(A, b, T_matrix=None, walk_method='billiard_walk', 
     
     d = A.shape[1]
     if n_samples is None:
-        n_samples = max(20,40000)
+        n_samples = max(20,10000)
 
-    burn_in  = int(5 * np.sqrt(d))
-    thinning = max(1, burn_in)
+    # burn_in  = int(5 * np.sqrt(d))
+    # thinning = max(1, burn_in)
 
     burn_in  = 0
     thinning = 1
@@ -94,7 +94,7 @@ def evaluate_rounding_quality(A, b, T_matrix=None, walk_method='billiard_walk', 
     dist_to_identity_mean = np.mean(np.abs(cov_diff))      # Average element-wise error
     
     mask = ~np.eye(d, dtype=bool) # This will return a matrix will False in the diagonal and true elsewhere.
-    non_diagonals = cov[mask] # Now, will keep only matrix values corresponding to true, thus the non diagonal
+    non_diagonals = cov[mask] # will keep only matrix values corresponding to true, thus the non diagonal
     
     if non_diagonals.size > 0:
         non_diag_min = np.min(non_diagonals)
